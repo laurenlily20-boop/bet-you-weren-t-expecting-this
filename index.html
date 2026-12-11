@@ -8,21 +8,34 @@
       * { box-sizing: border-box; }
       body { margin: 0; font-family: Arial, sans-serif; color: white; background-color: black; }
 
-      #boot { min-height: 100vh; padding: 40px 25px; font-family: "Courier New", monospace; color: #b266ff; font-size: 16px; line-height: 1.8; }
-      #loginBtn { margin-top: 30px; background-color: #b266ff; color: white; border: none; padding: 14px 30px; font-size: 18px; border-radius: 30px; }
+      .btn { background-color: #b266ff; color: white; border: none; padding: 14px 30px; font-size: 18px; border-radius: 30px; cursor: pointer; }
 
+      /* Boot screen */
+      #boot { min-height: 100vh; padding: 40px 25px; font-family: "Courier New", monospace; color: #b266ff; font-size: 16px; line-height: 1.8; }
+      #loginBtn { margin-top: 30px; }
+
+      /* Software update */
+      #update { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; text-align: center; background-color: #1a0b2e; }
+      #update h2 { color: #b266ff; font-family: "Courier New", monospace; }
+      #progressBox { width: 100%; max-width: 360px; height: 14px; background-color: #2d2d44; border-radius: 10px; overflow: hidden; margin: 20px 0; }
+      #progressBar { height: 100%; width: 0%; background-color: #b266ff; transition: width 0.2s; }
+      #updateStatus { font-family: "Courier New", monospace; font-size: 14px; min-height: 40px; }
+
+      /* Desktop */
       #desktop { min-height: 100vh; background: linear-gradient(135deg, #1a0b2e, #4b1d7a, #b266ff); }
-      #topbar { display: flex; justify-content: space-between; padding: 10px 20px; background-color: rgba(0, 0, 0, 0.4); font-size: 14px; }
-      #icons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; max-width: 400px; margin: 60px auto 0; padding: 0 20px; }
+      #topbar { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background-color: rgba(0, 0, 0, 0.4); font-size: 14px; }
+      #power { background: none; border: none; color: white; font-size: 18px; cursor: pointer; margin-left: 12px; }
+      #icons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; max-width: 400px; margin: 50px auto 0; padding: 0 20px; }
       .icon { text-align: center; cursor: pointer; }
       .emoji { font-size: 56px; }
       .icon span { font-size: 14px; background-color: rgba(0, 0, 0, 0.3); padding: 3px 8px; border-radius: 6px; }
-      #hint { text-align: center; margin-top: 40px; font-size: 15px; padding: 0 20px; }
+      #hint { text-align: center; margin-top: 40px; font-size: 15px; padding: 0 20px 40px; }
       .shake { animation: shake 0.4s; }
       @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
 
-      .window { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 420px; max-height: 80vh; overflow-y: auto; background-color: #1e1e2e; border-radius: 12px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); z-index: 10; }
-      .bar { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; background-color: #2d2d44; padding: 10px 14px; font-size: 14px; font-family: "Courier New", monospace; }
+      /* Windows */
+      .window { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 420px; max-height: 85vh; overflow-y: auto; background-color: #1e1e2e; border-radius: 12px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); z-index: 10; }
+      .bar { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; background-color: #2d2d44; padding: 10px 14px; font-size: 14px; font-family: "Courier New", monospace; z-index: 2; }
       .dots b { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 5px; }
       .red { background-color: #ff5f56; }
       .yellow { background-color: #ffbd2e; }
@@ -31,19 +44,45 @@
       .content { padding: 20px; line-height: 1.8; font-size: 16px; text-align: center; }
       .content img { width: 100%; border-radius: 10px; }
       #surprise h1 { color: #e0b3ff; font-size: 32px; }
+
+      /* Achievements */
+      #toast { position: fixed; top: 15px; left: 50%; transform: translate(-50%, -150px); transition: transform 0.4s; background-color: #111; border: 2px solid #b266ff; border-radius: 40px; padding: 8px 20px 8px 8px; display: flex; align-items: center; gap: 12px; z-index: 100; width: max-content; max-width: 92%; }
+      #toastIcon { width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%; background-color: #b266ff; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+      #toastSmall { font-size: 12px; color: #ccc; }
+      #toastTitle { font-size: 15px; font-weight: bold; }
+
+      /* Shut down */
+      #choices { position: relative; height: 160px; }
+      #noBtn { position: absolute; left: 10%; top: 55px; }
+      #yesBtn { position: absolute; left: 55%; top: 55px; transition: left 0.15s, top 0.15s; }
     </style>
   </head>
   <body>
 
+    <!-- Boot screen -->
     <div id="boot">
       <div id="bootText"></div>
-      <button id="loginBtn" style="display: none;">Log in 💜</button>
+      <button class="btn" id="loginBtn" style="display: none;">Log in</button>
     </div>
 
+    <!-- Software update -->
+    <div id="update" style="display: none;">
+      <h2>Software Update</h2>
+      <p>Updating Regan v20 → v21</p>
+      <div id="progressBox"><div id="progressBar"></div></div>
+      <div id="updateStatus"></div>
+      <div id="updateDone" style="display: none;">
+        <p>Update complete.</p>
+        <p>New features: more back pain.<br>Known issues: none, apparently.</p>
+        <button class="btn" id="continueBtn">Continue</button>
+      </div>
+    </div>
+
+    <!-- Desktop -->
     <div id="desktop" style="display: none;">
       <div id="topbar">
-        <span>💜 ReganOS</span>
-        <span id="clock"></span>
+        <span>ReganOS v21</span>
+        <span><span id="clock"></span><button id="power" onclick="openShutdown()">⏻</button></span>
       </div>
       <div id="icons">
         <div class="icon" onclick="openFile('song')"><div class="emoji">🎵</div><span>our_song.mp3</span></div>
@@ -51,9 +90,10 @@
         <div class="icon" onclick="openFile('photo')"><div class="emoji">🖼️</div><span>us.jpg</span></div>
         <div class="icon" onclick="openSurprise()"><div class="emoji" id="lockIcon">🔒</div><span>birthday_surprise</span></div>
       </div>
-      <p id="hint">Start with our song 🎵 then open everything to unlock the surprise 👀</p>
+      <p id="hint">Start with our song, then open everything to unlock the surprise.</p>
     </div>
 
+    <!-- Song window -->
     <div class="window" id="song" style="display: none;">
       <div class="bar">
         <span class="dots"><b class="red"></b><b class="yellow"></b><b class="green"></b></span>
@@ -61,11 +101,12 @@
         <button class="close" onclick="closeFile('song')">✕</button>
       </div>
       <div class="content">
-        <p>🎵 Now playing: our song</p>
+        <p>Now playing: our song</p>
         <iframe src="https://open.spotify.com/embed/track/2lpygKqzPFtItQ4ss3cgfb" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
       </div>
     </div>
 
+    <!-- Poem window -->
     <div class="window" id="poem" style="display: none;">
       <div class="bar">
         <span class="dots"><b class="red"></b><b class="yellow"></b><b class="green"></b></span>
@@ -75,6 +116,7 @@
       <div class="content" id="poemText"></div>
     </div>
 
+    <!-- Photo window -->
     <div class="window" id="photo" style="display: none;">
       <div class="bar">
         <span class="dots"><b class="red"></b><b class="yellow"></b><b class="green"></b></span>
@@ -83,10 +125,11 @@
       </div>
       <div class="content">
         <img src="https://i.postimg.cc/XqTywdyW/IMG-2838.png" alt="Us">
-        <p>my favourite file on this computer 💜</p>
+        <p>us.jpg (I look better, but you're alright)</p>
       </div>
     </div>
 
+    <!-- Surprise window -->
     <div class="window" id="surprise" style="display: none;">
       <div class="bar">
         <span class="dots"><b class="red"></b><b class="yellow"></b><b class="green"></b></span>
@@ -94,23 +137,51 @@
         <button class="close" onclick="closeFile('surprise')">✕</button>
       </div>
       <div class="content">
-        <p>✅ Access granted</p>
+        <p>Access granted</p>
         <p><b>Ha, bet you thought your present was in here 😏</b></p>
-        <p>Don't worry, it's coming... hopefully it'll help your listening skills</p>
+        <p>Don't worry, the hunt starts now...</p>
+        <p><i>When the wind's picking up and there's a chill in the air,<br>Untie the white bow, there's something to wear.</i></p>
         <h1>Happy Birthday Regan 💜</h1>
         <p>Love, Lauren x</p>
       </div>
     </div>
 
+    <!-- Shut down window -->
+    <div class="window" id="shutdown" style="display: none;">
+      <div class="bar">
+        <span class="dots"><b class="red"></b><b class="yellow"></b><b class="green"></b></span>
+        <span>shut_down</span>
+        <button class="close" onclick="closeFile('shutdown')">✕</button>
+      </div>
+      <div class="content">
+        <p style="font-size: 20px;">Are you sure you want to shut down? Think very carefully.</p>
+        <div id="choices">
+          <button class="btn" id="noBtn" onclick="stayHere()">No</button>
+          <button class="btn" id="yesBtn">Yes</button>
+        </div>
+        <p id="shutdownMsg"></p>
+      </div>
+    </div>
+
+    <!-- Achievement pop-up -->
+    <div id="toast">
+      <div id="toastIcon">🏆</div>
+      <div>
+        <div id="toastSmall">Achievement unlocked</div>
+        <div id="toastTitle"></div>
+      </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
     <script>
+      // ---------- Boot screen ----------
       const bootLines = [
-        `ReganOS v1.0`,
+        `ReganOS v20`,
         `> Booting up...`,
-        `> Loading memories........ done ✅`,
-        `> Installing birthday_update.exe... done ✅`,
+        `> Loading memories... done`,
+        `> Checking for updates... 1 update found`,
         `> console.log("Hello World")`,
-        `Hello World 💜`
+        `Hello World`
       ];
       const bootText = document.getElementById("bootText");
       const loginBtn = document.getElementById("loginBtn");
@@ -125,11 +196,46 @@
         }
       }
       bootUp();
+
       loginBtn.addEventListener("click", function () {
         document.getElementById("boot").style.display = "none";
-        document.getElementById("desktop").style.display = "block";
+        document.getElementById("update").style.display = "flex";
+        runUpdate();
       });
 
+      // ---------- Software update ----------
+      const updateSteps = [
+        "Backing up memories...",
+        "Deleting bad decisions (this may take a while)...",
+        "Installing adulting.exe...",
+        "Adding more back pain...",
+        "Setting age to 21...",
+        "Finishing up..."
+      ];
+      function runUpdate() {
+        const bar = document.getElementById("progressBar");
+        const status = document.getElementById("updateStatus");
+        let progress = 0;
+        const timer = setInterval(function () {
+          progress += 2;
+          bar.style.width = progress + "%";
+          const step = Math.min(updateSteps.length - 1, Math.floor(progress / (100 / updateSteps.length)));
+          status.textContent = updateSteps[step] + " " + progress + "%";
+          if (progress >= 100) {
+            clearInterval(timer);
+            status.textContent = "Done.";
+            document.getElementById("updateDone").style.display = "block";
+          }
+        }, 100);
+      }
+
+      document.getElementById("continueBtn").addEventListener("click", function () {
+        document.getElementById("update").style.display = "none";
+        document.getElementById("desktop").style.display = "block";
+        achieve("level", "🎂", "Level 21 reached. Finally.");
+      });
+
+      // ---------- Clock ----------
       function updateClock() {
         const now = new Date();
         document.getElementById("clock").textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -137,6 +243,36 @@
       updateClock();
       setInterval(updateClock, 1000);
 
+      // ---------- Achievements ----------
+      const toast = document.getElementById("toast");
+      const earned = new Set();
+      const toastQueue = [];
+      let toastBusy = false;
+
+      function achieve(key, icon, title) {
+        if (earned.has(key)) return;
+        earned.add(key);
+        toastQueue.push({ icon: icon, title: title });
+        if (!toastBusy) showNextToast();
+      }
+
+      function showNextToast() {
+        if (toastQueue.length === 0) {
+          toastBusy = false;
+          return;
+        }
+        toastBusy = true;
+        const t = toastQueue.shift();
+        document.getElementById("toastIcon").textContent = t.icon;
+        document.getElementById("toastTitle").textContent = t.title;
+        toast.style.transform = "translate(-50%, 0)";
+        setTimeout(function () {
+          toast.style.transform = "translate(-50%, -150px)";
+          setTimeout(showNextToast, 500);
+        }, 3000);
+      }
+
+      // ---------- Poem ----------
       const poemLines = [
         `I'm so <i>Lucki</i> to have found you, it's true,`,
         `You're <i>Way 2 Rare</i>, there's no one like you.`,
@@ -146,7 +282,8 @@
         `Ever since <i>Cinderella</i>, it's been me and you,`,
         `You had me at "Holy Big", I'll admit it's true.`,
         `You <i>Drip Too Hard</i>, and I only <i>Wunna</i> be with you,`,
-        `If I was told Regan Moss would be my boyfriend, I'd have said "<i>fukumean</i>?"`,
+        `If I was told Regan Moss would be my boyfriend one day,`,
+        `I'd have said "<i>fukumean</i>?" straight away.`,
         ``,
         `We <i>Made It On Our Own</i>, just me and you,`,
         `I'll love you for a <i>Century</i>, maybe two.`,
@@ -177,30 +314,47 @@
         }
       }
 
+      // ---------- Opening and closing windows ----------
       const opened = new Set();
+      const required = ["song", "poem", "photo"];
       const hint = document.getElementById("hint");
+
       function closeAll() {
         document.querySelectorAll(".window").forEach(function (w) { w.style.display = "none"; });
       }
+
       function closeFile(name) {
         document.getElementById(name).style.display = "none";
       }
+
+      function allOpened() {
+        return required.every(function (r) { return opened.has(r); });
+      }
+
       function openFile(name) {
         closeAll();
         document.getElementById(name).style.display = "block";
         opened.add(name);
-        if (name === "poem" && !poemStarted) {
-          poemStarted = true;
-          typePoem();
+
+        if (name === "song") achieve("song", "🎵", "Played our song. Good taste, for once.");
+        if (name === "photo") achieve("photo", "📸", "Found the best looking person in the photo (me).");
+        if (name === "poem") {
+          achieve("poem", "📜", "Read a whole poem. Proud of you.");
+          if (!poemStarted) {
+            poemStarted = true;
+            typePoem();
+          }
         }
-        if (opened.size === 3) {
+
+        if (allOpened()) {
           document.getElementById("lockIcon").textContent = "📂";
-          hint.textContent = "birthday_surprise is unlocked 🔓";
+          hint.textContent = "birthday_surprise is unlocked.";
         }
       }
+
       function openSurprise() {
-        if (opened.size < 3) {
-          hint.textContent = "🔒 Access denied. Open all 3 files first!";
+        if (!allOpened()) {
+          hint.textContent = "Access denied. Nice try. Open the song, the poem and the photo first.";
           hint.classList.remove("shake");
           void hint.offsetWidth;
           hint.classList.add("shake");
@@ -208,10 +362,42 @@
         }
         closeAll();
         document.getElementById("surprise").style.display = "block";
+        achieve("hack", "🔓", "Hacker. Barely.");
         const colours = ["#b266ff", "#ffffff", "#e0b3ff"];
         confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 }, colors: colours });
         setTimeout(function () { confetti({ particleCount: 100, spread: 120, origin: { x: 0.2, y: 0.5 }, colors: colours }); }, 400);
         setTimeout(function () { confetti({ particleCount: 100, spread: 120, origin: { x: 0.8, y: 0.5 }, colors: colours }); }, 800);
+      }
+
+      // ---------- Shut down ----------
+      const yesBtn = document.getElementById("yesBtn");
+      const choices = document.getElementById("choices");
+      let dodges = 0;
+
+      function openShutdown() {
+        closeAll();
+        document.getElementById("shutdown").style.display = "block";
+        document.getElementById("shutdownMsg").textContent = "";
+      }
+
+      function dodge(e) {
+        e.preventDefault();
+        const maxX = choices.clientWidth - yesBtn.offsetWidth;
+        const maxY = choices.clientHeight - yesBtn.offsetHeight;
+        yesBtn.style.left = Math.random() * maxX + "px";
+        yesBtn.style.top = Math.random() * maxY + "px";
+        dodges++;
+        if (dodges === 1) achieve("leave", "🙄", "Tried to leave. Didn't work.");
+        if (dodges >= 5) yesBtn.textContent = "Not an option";
+      }
+      yesBtn.addEventListener("mouseover", dodge);
+      yesBtn.addEventListener("touchstart", dodge, { passive: false });
+      yesBtn.addEventListener("click", dodge);
+
+      function stayHere() {
+        document.getElementById("shutdownMsg").textContent = "Correct answer.";
+        achieve("stay", "✅", "Chose correctly.");
+        setTimeout(function () { closeFile("shutdown"); }, 1200);
       }
     </script>
   </body>
