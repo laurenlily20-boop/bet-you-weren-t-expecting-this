@@ -62,8 +62,12 @@
     <!-- Boot screen -->
     <div id="boot">
       <div id="bootText"></div>
-      <button class="btn" id="loginBtn" style="display: none;">Log in</button>
-    </div>
+            <div id="loginBox" style="display: none;">
+        <input id="password" type="password" placeholder="Password" autocomplete="off" style="display: block; margin-top: 30px; width: 100%; max-width: 300px; padding: 12px 16px; font-size: 16px; border-radius: 10px; border: 2px solid #b266ff; background-color: #111; color: white; font-family: inherit;">
+        <p style="font-size: 14px; color: #ccc;">Hint: the iconic line you dropped on the first night</p>
+        <p id="pwError" style="color: #ff5f56; min-height: 24px;"></p>
+        <button class="btn" id="loginBtn" style="margin-top: 0;">Log in</button>
+      </div>
 
     <!-- Software update -->
     <div id="update" style="display: none;">
@@ -192,17 +196,72 @@
           bootLine++;
           setTimeout(bootUp, 700);
         } else {
-          loginBtn.style.display = "inline-block";
+          document.getElementById("loginBox").style.display = "block";
         }
       }
       bootUp();
 
-      loginBtn.addEventListener("click", function () {
-        document.getElementById("boot").style.display = "none";
-        document.getElementById("update").style.display = "flex";
-        runUpdate();
-      });
+            const wrongMessages = [
+        "Incorrect. Were you even there?",
+        "Wrong again. Concerning.",
+        "Still wrong. I'm telling everyone.",
+        "Genuinely embarrassing at this point."
+      ];
+      let wrongTries = 0;
 
+      function tryLogin() {
+        const guess = document.getElementById("password").value.toLowerCase().replace(/\s/g, "");
+        if (guess === "holybig") {
+          document.getElementById("boot").style.display = "none";
+          document.getElementById("update").style.display = "flex";
+          runUpdate();
+        } else {
+          document.getElementById("pwError").textContent = wrongMessages[Math.min(wrongTries, wrongMessages.length - 1)];
+          wrongTries++;
+        }
+      }
+           const wrongMessages = [
+        "Incorrect. Were you even there?",
+        "Wrong again. Concerning.",
+        "Still wrong. I'm telling everyone.",
+        "Genuinely embarrassing at this point."
+      ];
+      let wrongTries = 0;
+
+      function tryLogin() {
+        const guess = document.getElementById("password").value.toLowerCase().replace(/\s/g, "");
+        if (guess === "holybig") {
+          document.getElementById("boot").style.display = "none";
+          document.getElementById("update").style.display = "flex";
+          runUpdate();
+        } else {
+          document.getElementById("pwError").textContent = wrongMessages[Math.min(wrongTries, wrongMessages.length - 1)];
+          wrongTries++;
+        }
+      }
+      const wrongMessages = [
+        "Incorrect. Were you even there?",
+        "Wrong again. Concerning.",
+        "Still wrong. I'm telling everyone.",
+        "Genuinely embarrassing at this point."
+      ];
+      let wrongTries = 0;
+
+      function tryLogin() {
+        const guess = document.getElementById("password").value.toLowerCase().replace(/\s/g, "");
+        if (guess === "holybig") {
+          document.getElementById("boot").style.display = "none";
+          document.getElementById("update").style.display = "flex";
+          runUpdate();
+        } else {
+          document.getElementById("pwError").textContent = wrongMessages[Math.min(wrongTries, wrongMessages.length - 1)];
+          wrongTries++;
+        }
+      }
+      loginBtn.addEventListener("click", tryLogin);
+      document.getElementById("password").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") tryLogin();
+      });
       // ---------- Software update ----------
       const updateSteps = [
         "Backing up memories...",
